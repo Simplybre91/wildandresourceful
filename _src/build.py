@@ -32,6 +32,8 @@ TRENDING = ["how-to-get-contractor-license-minnesota", "start-house-cleaning-bus
 
 e = lambda s: html.escape(str(s), quote=True)
 cslug = lambda c: c.lower()
+cat_img = lambda c: f"/assets/img/cat-{cslug(c)}.png"
+img_of = lambda p: p.get("photo") or cat_img(p["cat"])
 
 
 def load_posts():
@@ -53,7 +55,7 @@ def icons():
     return "".join(f'<a href="{u}" target="_blank" rel="noopener" title="{n}" aria-label="{n}">{ICONS[k]}</a>' for k, n, u, _ in LINKS)
 
 
-def page(title, desc, path, main, side, active=None, extra_head=""):
+def page(title, desc, path, main, side, active=None, extra_head="", image="/assets/img/cat-outdoors.png"):
     canon = SITE_URL + path
     nav = f'<a href="/" class="{"on" if active is None else ""}">Home</a>' + "".join(
         f'<a href="/category/{cslug(c)}/" class="{"on" if active == c else ""}">{c}</a>' for c in CATS)
@@ -69,6 +71,8 @@ def page(title, desc, path, main, side, active=None, extra_head=""):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{canon}">
+<meta property="og:image" content="{SITE_URL}{image}">
+<meta name="twitter:card" content="summary_large_image">
 {extra_head}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -108,7 +112,7 @@ def sidebar(posts, current=None):
         f'<a href="{u}" target="_blank" rel="noopener"><span>{ICONS[k]}</span><div><b>{n}</b><small>{e(note)}</small></div></a>' for k, n, u, note in LINKS) + "</section>"
     if related:
         out += '<section><h3>You might be interested in</h3>' + "".join(
-            f'<a class="mini" href="/{p["slug"]}/"><span class="thumb">{e(p["cat"])}</span><div><em>{e(p["cat"])}</em><b>{e(p["title"])}</b></div></a>' for p in related) + "</section>"
+            f'<a class="mini" href="/{p["slug"]}/"><span class="thumb"><img src="{e(img_of(p))}" alt="" loading="lazy"></span><div><em>{e(p["cat"])}</em><b>{e(p["title"])}</b></div></a>' for p in related) + "</section>"
     if trend:
         out += '<section><h3>Trending this week</h3><ol class="trend">' + "".join(
             f'<li><div><a href="/{p["slug"]}/">{e(p["title"])}</a><small>{e(p["cat"])} · {fdate(p["date"])}</small></div></li>' for p in trend) + "</ol></section>"
@@ -122,16 +126,23 @@ def sidebar(posts, current=None):
 
 def feed_main(posts, cat=None):
     lst = [p for p in posts if not cat or p["cat"] == cat]
+    lead = ""
+    if cat:
+        lead = f'<figure class="banner"><img src="{cat_img(cat)}" alt="{e(cat)} illustration"></figure>'
+    elif lst:
+        f, lst = lst[0], lst[1:]
+        lead = f"""<a class="feature" href="/{f['slug']}/"><img src="{e(img_of(f))}" alt="{e(f.get('photoCaption') or f['title'])}">
+<span class="label">{e(f['cat'])} · Newest</span><h2>{e(f['title'])}</h2><p>{e(f['dek'])}</p><small>{fdate(f['date'])} · {f['read']} min read</small></a>"""
     head = cat or "Latest posts"
     sub = f"Everything filed under {cat}." if cat else "Useful posts for everyday life: outdoors, home, tech, trades, saving money and more."
     chips = f'<a href="/" class="{"on" if not cat else ""}">All</a>' + "".join(
         f'<a href="/category/{cslug(c)}/" class="{"on" if cat == c else ""}">{c}</a>' for c in CATS)
-    items = "".join(f"""<div class="item"><a class="thumb" href="/{p['slug']}/" aria-hidden="true" tabindex="-1">{e(p['cat'])}</a>
+    items = "".join(f"""<div class="item"><a class="thumb" href="/{p['slug']}/" aria-hidden="true" tabindex="-1"><img src="{e(img_of(p))}" alt="" loading="lazy"></a>
 <div><span class="label" style="margin-top:0">{e(p['cat'])}</span><h2><a href="/{p['slug']}/">{e(p['title'])}</a></h2>
 <p>{e(p['dek'])}</p><small>{fdate(p['date'])} · {p['read']} min read</small></div></div>""" for p in lst)
-    if not items:
+    if not items and not lead.startswith("<a"):
         items = '<div class="empty">Posts in this category are coming soon. New posts go up Monday, Wednesday and Friday.</div>'
-    return f'<div class="feed-head"><h1>{e(head)}</h1><p>{e(sub)}</p></div><div class="chips">{chips}</div>{items}'
+    return f'<div class="feed-head"><h1>{e(head)}</h1><p>{e(sub)}</p></div><div class="chips">{chips}</div>{lead}{items}'
 
 
 def post_main(p):
@@ -166,17 +177,17 @@ def main():
                     "/", feed_main(posts), sidebar(posts)))
     for c in CATS:
         write(f"/category/{cslug(c)}/", page(f"{c} — {SITE_NAME}", f"{c} posts from {SITE_NAME}: useful posts for everyday life.",
-                                             f"/category/{cslug(c)}/", feed_main(posts, c), sidebar(posts), active=c))
+                                             f"/category/{cslug(c)}/", feed_main(posts, c), sidebar(posts), active=c, image=cat_img(c)))
     for p in posts:
         ld = json.dumps({"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "datePublished": p["date"],
                          "author": {"@type": "Person", "name": "Simply Bre"}, "description": p["dek"],
                          "mainEntityOfPage": f"{SITE_URL}/{p['slug']}/"})
         write(f"/{p['slug']}/", page(f"{p['title']} — {SITE_NAME}", p["dek"], f"/{p['slug']}/", post_main(p), sidebar(posts, p),
-                                     active=p["cat"], extra_head=f'<meta property="og:type" content="article"><script type="application/ld+json">{ld}</script>'))
+                                     active=p["cat"], image=img_of(p), extra_head=f'<meta property="og:type" content="article"><script type="application/ld+json">{ld}</script>'))
     write("/search/", page(f"Search — {SITE_NAME}", "Search posts on Wild & Resourceful.", "/search/",
                            '<div class="feed-head"><h1 id="sh">Search</h1><p id="sc"></p></div><div id="results"></div>', sidebar(posts),
                            extra_head='<meta name="robots" content="noindex">'))
-    idx = [{"slug": p["slug"], "title": p["title"], "dek": p["dek"], "cat": p["cat"], "date": fdate(p["date"]), "read": p["read"],
+    idx = [{"slug": p["slug"], "title": p["title"], "dek": p["dek"], "cat": p["cat"], "date": fdate(p["date"]), "read": p["read"], "img": img_of(p),
             "text": re.sub(r"<[^>]+>", " ", p["body"]) + " " + " ".join(p.get("tags", []))} for p in posts]
     write("/posts.json", json.dumps(idx))
     urls = ["/"] + [f"/category/{cslug(c)}/" for c in CATS] + [f"/{p['slug']}/" for p in posts]

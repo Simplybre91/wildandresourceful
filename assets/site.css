@@ -61,9 +61,9 @@ article th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:va
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
 .chips a{font-size:14px;font-weight:600;text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:5px 13px;border-radius:20px}
 .chips a.on{background:var(--green);border-color:var(--green);color:#fff}
-.item{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;padding:20px 0;border-top:1px solid var(--line)}
+.item{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;padding:20px 0;border-top:1px solid var(--line)}
 .item:last-child{border-bottom:1px solid var(--line)}
-@media (max-width:520px){.item{grid-template-columns:72px minmax(0,1fr);gap:14px}}
+@media (max-width:520px){.item{grid-template-columns:112px minmax(0,1fr);gap:14px}.item h2{font-size:20px}}
 .item h2{font-family:var(--serif);font-size:24px;line-height:1.2;margin:2px 0 6px}
 .item h2 a{color:var(--ink);text-decoration:none}
 .item h2 a:hover{color:var(--green)}
@@ -103,3 +103,16 @@ ol.trend small{display:block;color:var(--soft);font-size:13px}
 /* footer */
 footer{border-top:3px solid var(--green);padding:26px 0 40px;font-size:14px;color:var(--soft)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+
+.thumb:has(img){padding:0;overflow:hidden;aspect-ratio:16/10}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.mini .thumb:has(img){aspect-ratio:1/1}
+.feature{display:block;text-decoration:none;color:var(--ink);padding-bottom:22px;margin-bottom:4px}
+.feature img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:3px}
+.feature h2{font-family:var(--serif);font-size:32px;line-height:1.15;margin:4px 0 8px}
+.feature:hover h2{color:var(--green)}
+.feature p{margin:0 0 6px;color:var(--soft);font-size:18px}
+.feature small{color:var(--soft)}
+@media (max-width:600px){.feature h2{font-size:26px}}
+.banner{margin:0 0 22px}
+.banner img{width:100%;aspect-ratio:2/1;object-fit:cover;display:block;border-radius:3px}

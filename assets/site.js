@@ -30,7 +30,7 @@ if (results) {
   fetch("/posts.json").then(r => r.json()).then(posts => {
     const hits = q ? posts.filter(p => (p.title + " " + p.dek + " " + p.cat + " " + p.text).toLowerCase().includes(q.toLowerCase())) : [];
     document.getElementById("sc").textContent = q ? `${hits.length} result${hits.length === 1 ? "" : "s"}` : "Type a word in the search box above.";
-    results.innerHTML = hits.length ? hits.map(p => `<div class="item"><a class="thumb" href="/${p.slug}/" aria-hidden="true" tabindex="-1">${esc(p.cat)}</a>
+    results.innerHTML = hits.length ? hits.map(p => `<div class="item"><a class="thumb" href="/${p.slug}/" aria-hidden="true" tabindex="-1"><img src="${esc(p.img)}" alt="" loading="lazy"></a>
       <div><span class="label" style="margin-top:0">${esc(p.cat)}</span><h2><a href="/${p.slug}/">${esc(p.title)}</a></h2>
       <p>${esc(p.dek)}</p><small>${p.date} · ${p.read} min read</small></div></div>`).join("")
       : (q ? '<div class="empty">No posts match that yet. Try another word.</div>' : "");
