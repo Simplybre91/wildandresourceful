@@ -116,3 +116,5 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
 @media (max-width:600px){.feature h2{font-size:26px}}
 .banner{margin:0 0 22px}
 .banner img{width:100%;aspect-ratio:2/1;object-fit:cover;display:block;border-radius:3px}
+article figure img{width:100%;height:auto;display:block;border-radius:3px}
+article figure.pin{max-width:480px;margin:26px 0}
