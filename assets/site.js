@@ -1,6 +1,6 @@
 /* SUBSCRIBE_URL: paste the form URL from your free email service (MailerLite, Kit…) here.
    Until then the Subscribe button opens the Gumroad page. */
-const SUBSCRIBE_URL = "";
+const SUBSCRIBE_URL = "https://assets.mailerlite.com/jsonp/2849148/forms/206051063217784652/subscribe";
 const FALLBACK_URL = "https://ranumbreanna.gumroad.com";
 
 document.querySelectorAll(".subForm").forEach(f => {
