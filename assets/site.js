@@ -1,24 +1,7 @@
-/* SUBSCRIBE_URL: paste the form URL from your free email service (MailerLite, Kit…) here.
-   Until then the Subscribe button opens the Gumroad page. */
-const SUBSCRIBE_URL = "https://assets.mailerlite.com/jsonp/2849148/forms/206051063217784652/subscribe";
-const FALLBACK_URL = "https://ranumbreanna.gumroad.com";
-
-document.querySelectorAll(".subForm").forEach(f => {
-  f.addEventListener("submit", ev => {
-    ev.preventDefault();
-    const email = f.querySelector("input[type=email]").value.trim();
-    if (!SUBSCRIBE_URL) { window.open(FALLBACK_URL, "_blank", "noopener"); return; }
-    const fd = new FormData(); fd.append("email", email); fd.append("fields[email]", email);
-    fetch(SUBSCRIBE_URL, { method: "POST", body: fd, mode: "no-cors" }).finally(() => {
-      const ok = f.parentElement.querySelector(".ok"); if (ok) ok.style.display = "block"; f.reset();
-    });
-  });
-});
-
 document.querySelectorAll('a[href="#subscribe"]').forEach(a => a.addEventListener("click", ev => {
   const s = document.getElementById("subscribe"); if (!s) return;
-  ev.preventDefault(); s.scrollIntoView({ behavior: "smooth" });
-  const i = s.querySelector("input"); if (i) i.focus({ preventScroll: true });
+  ev.preventDefault(); s.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  const i = s.querySelector("input[type=email]"); if (i) i.focus({ preventScroll: true });
 }));
 
 const results = document.getElementById("results");

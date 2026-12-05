@@ -10,7 +10,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "_src"
 SITE_URL = "https://wildandresourceful.com"
 SITE_NAME = "Wild & Resourceful"
-TAGLINE = "Useful posts for everyday life."
+TAGLINE = "Live smarter. Spend less. Explore more."
 CATS = ["Outdoors", "Tech", "Trades", "Shopping", "AI", "Deals", "Travel"]
 
 LINKS = [
@@ -39,7 +39,7 @@ img_of = lambda p: p.get("photo") or cat_img(p["cat"])
 def load_posts():
     posts = []
     for f in sorted((SRC / "posts").glob("*.html")):
-        raw = f.read_text()
+        raw = f.read_text(encoding="utf-8")
         m = re.match(r"\s*<!--(.*?)-->\s*(.*)", raw, re.S)
         meta = json.loads(m.group(1)); meta["body"] = m.group(2).strip()
         meta.setdefault("slug", f.stem)
@@ -48,7 +48,8 @@ def load_posts():
 
 
 def fdate(d):
-    return datetime.date.fromisoformat(d).strftime("%b %-d, %Y")
+    value = datetime.date.fromisoformat(d)
+    return f"{value:%b} {value.day}, {value.year}"
 
 
 def icons():
@@ -80,6 +81,7 @@ def page(title, desc, path, main, side, active=None, extra_head="", image="/asse
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="/"><b>{SITE_NAME}</b><span>{TAGLINE}</span></a>
   <form class="search" action="/search/" method="get" role="search"><input name="q" type="search" placeholder="Search posts…" aria-label="Search posts"><button type="submit">Search</button></form>
@@ -145,6 +147,28 @@ def feed_main(posts, cat=None):
     return f'<div class="feed-head"><h1>{e(head)}</h1><p>{e(sub)}</p></div><div class="chips">{chips}</div>{lead}{items}'
 
 
+def home_main(posts):
+    descriptions = {"Outdoors": "Make more room for time outside.", "Tech": "Make everyday technology easier.", "Trades": "Build skills and plan your next business step.", "Shopping": "Think through your next purchase.", "AI": "Use AI with a critical eye.", "Deals": "Find ways to spend less on everyday life.", "Travel": "Plan your next change of scenery."}
+    cards = ""
+    for c in CATS:
+        count = sum(p["cat"] == c for p in posts)
+        status = f"{count} guide" + ("s" if count != 1 else "") if count else "Guides coming soon"
+        cards += f'<a class="topic" href="/category/{cslug(c)}/"><img src="{cat_img(c)}" alt="" loading="lazy"><div><h3>{c}</h3><p>{descriptions[c]}</p><small>{status}</small></div></a>'
+    feed = feed_main(posts)
+    feed = feed.replace('<h1>Latest posts</h1>', '<h2>Latest guides</h2>')
+    start = feed.index('<div class="chips">')
+    end = feed.index('</div>', start) + len('</div>')
+    feed = feed[:start] + feed[end:]
+    return f"""<section class="welcome"><span class="eyebrow">A little know-how goes a long way</span>
+<h1>Live smarter.<br>Spend less.<br><em>Explore more.</em></h1>
+<p>Practical guides for saving money, learning useful skills, and making more room for adventure. Start with one small step.</p>
+<a class="sub-btn" href="#latest">Find your next guide</a>
+<div class="field-note">From everyday savings to time outside. Stay curious. Get resourceful.</div></section>
+<section class="topics" aria-labelledby="topics-title"><h2 id="topics-title">What are you figuring out today?</h2><div class="topic-grid">{cards}</div></section>
+<section class="resource"><span class="eyebrow">Start with your everyday spending</span><h2>Put your subscriptions on paper.</h2><p>Use the Subscription Audit Checklist to review recurring charges and decide what to keep before the next renewal.</p><a class="sub-btn" href="{DEAL[1]}" target="_blank" rel="noopener">View the checklist on Gumroad ↗</a></section>
+<section id="latest">{feed}</section>"""
+
+
 def post_main(p):
     photo = ""
     if p.get("photo"):
@@ -166,36 +190,79 @@ def post_main(p):
 def write(path, text):
     f = ROOT / path.strip("/") / "index.html" if not path.endswith(".xml") and not path.endswith(".txt") and not path.endswith(".json") else ROOT / path.strip("/")
     f.parent.mkdir(parents=True, exist_ok=True)
-    f.write_text(text)
+    f.write_text(text, encoding="utf-8")
 
 
 def main():
     posts = load_posts()
     for p in posts:
         assert p["cat"] in CATS, f'{p["slug"]}: unknown category {p["cat"]}'
-    write("/", page(f"{SITE_NAME} — {TAGLINE}", "Useful posts for everyday life: outdoors, home, tech, trades, shopping, AI, deals and travel. New posts Monday, Wednesday and Friday.",
-                    "/", feed_main(posts), sidebar(posts)))
+    write("/", page(f"{SITE_NAME} — {TAGLINE}", "Practical guides for saving money, learning useful skills, and making more room for adventure. Live smarter. Spend less. Explore more.",
+                    "/", home_main(posts), sidebar(posts)))
     for c in CATS:
         write(f"/category/{cslug(c)}/", page(f"{c} — {SITE_NAME}", f"{c} posts from {SITE_NAME}: useful posts for everyday life.",
                                              f"/category/{cslug(c)}/", feed_main(posts, c), sidebar(posts), active=c, image=cat_img(c)))
     for p in posts:
         ld = json.dumps({"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "datePublished": p["date"],
-                         "author": {"@type": "Person", "name": "Simply Bre"}, "description": p["dek"],
+                         "author": {"@type": "Person", "name": "SimplyBre", "url": SITE_URL + "/about/"}, "description": p["dek"],
                          "mainEntityOfPage": f"{SITE_URL}/{p['slug']}/"})
         write(f"/{p['slug']}/", page(f"{p['title']} — {SITE_NAME}", p["dek"], f"/{p['slug']}/", post_main(p), sidebar(posts, p),
                                      active=p["cat"], image=img_of(p), extra_head=f'<meta property="og:type" content="article"><script type="application/ld+json">{ld}</script>'))
     write("/search/", page(f"Search — {SITE_NAME}", "Search posts on Wild & Resourceful.", "/search/",
                            '<div class="feed-head"><h1 id="sh">Search</h1><p id="sc"></p></div><div id="results"></div>', sidebar(posts),
                            extra_head='<meta name="robots" content="noindex">'))
+    for slug, title, description in [
+        ("about", "Meet SimplyBre", "Meet SimplyBre, a Minnesota mom of two creating practical checklists, planners, and guides for everyday life."),
+        ("contact", "Get in touch", "Contact SimplyBre at Wild & Resourceful with questions, suggestions, or feedback."),
+        ("disclosure", "Affiliate disclosure", "How affiliate links and digital products support Wild & Resourceful."),
+        ("privacy", "Privacy", "How Wild & Resourceful handles email, newsletter subscriptions, and website services.")]:
+        content = (SRC / "pages" / f"{slug}.html").read_text(encoding="utf-8")
+        write(f"/{slug}/", page(f"{title} — {SITE_NAME}", description, f"/{slug}/", content, ""))
     idx = [{"slug": p["slug"], "title": p["title"], "dek": p["dek"], "cat": p["cat"], "date": fdate(p["date"]), "read": p["read"], "img": img_of(p),
             "text": re.sub(r"<[^>]+>", " ", p["body"]) + " " + " ".join(p.get("tags", []))} for p in posts]
     write("/posts.json", json.dumps(idx))
-    urls = ["/"] + [f"/category/{cslug(c)}/" for c in CATS] + [f"/{p['slug']}/" for p in posts]
+    urls = ["/", "/about/", "/contact/", "/privacy/", "/disclosure/"] + [f"/category/{cslug(c)}/" for c in CATS] + [f"/{p['slug']}/" for p in posts]
     write("/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
           "".join(f"<url><loc>{SITE_URL}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write("/robots.txt", f"User-agent: *\nDisallow: /_src/\nDisallow: /search/\nSitemap: {SITE_URL}/sitemap.xml\n")
     print(f"Built {len(posts)} posts, {len(CATS)} categories.")
 
+
+# Full makeover templates. Article source content and URLs remain unchanged.
+PHOTO = lambda c: f"/assets/photos/{c.lower()}.jpg"
+DESCS = {"Outdoors":"Fresh air. New skills. A little more adventure.", "Tech":"Everyday technology, made a little easier.", "Trades":"Practical skills for the work you want to do.", "Shopping":"Buy thoughtfully. Make your money go further.", "AI":"Useful tools. Better questions. A critical eye.", "Deals":"Small changes that leave more in your pocket.", "Travel":"More experiences. Less overcomplicating."}
+OLD_POST_MAIN = post_main
+
+def post_main(p):
+    return OLD_POST_MAIN(p).replace('<article>', '<article class="reading">').replace('<div class="meta">', '<div class="meta">By <a href="/about/">SimplyBre</a> · ')
+
+def card(p):
+    return f'<a class="story" href="/{p["slug"]}/"><div class="story-photo"><img src="{PHOTO(p["cat"])}" alt="" loading="lazy"><span>{p["cat"]}</span></div><div class="story-copy"><small>{fdate(p["date"])} · {p["read"]} min read</small><h3>{e(p["title"])}</h3><p>{e(p["dek"])}</p><b>Read the guide <span aria-hidden="true">↗</span></b></div></a>'
+
+def newsletter():
+    return '<section class="newsletter" id="subscribe"><div><span class="eyebrow">A little resourcefulness in your inbox</span><h2>Good ideas. More possibilities.</h2><p>New guides, useful finds, and practical ways to make everyday life work a little better.</p></div><div class="newsletter-form"><div class="ml-embedded" data-form="0EYfuG"></div><p class="signup-note">Free to join. Unsubscribe whenever you like. <a href="/privacy/">Privacy details</a>.</p><noscript><p>Turn on JavaScript to load the signup form, or <a href="/contact/">contact SimplyBre</a> for help.</p></noscript></div></section>'
+
+
+def page(title, desc, path, main, side, active=None, extra_head="", image="/assets/photos/hero.jpg"):
+    home = path == "/"
+    nav = ''.join(f'<a href="/category/{cslug(c)}/" {"aria-current=page" if active == c else ""}>{c}</a>' for c in CATS)
+    content = main if home else f'<div class="wrap inner-layout"><main id="main">{main}</main>{"<aside>"+side+"</aside>" if side else ""}</div>'
+    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE_URL}{path}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{SITE_URL}{path}"><meta property="og:image" content="{SITE_URL}{image}"><meta property="og:site_name" content="Wild &amp; Resourceful"><meta name="twitter:card" content="summary_large_image">{extra_head}<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/site.css"></head><body class="{'home' if home else 'interior'}"><a class="skip-link" href="#main">Skip to content</a><div class="announcement">A curious mind. A capable life. A little more wild.</div><header class="header"><div class="wrap masthead"><a class="brand" href="/">Wild <i>&amp;</i> Resourceful<span>LIVE SMARTER. WANDER FURTHER.</span></a><div class="header-actions"><a href="/about/">Our story</a><a class="button small" href="#subscribe">Join the newsletter ↗</a></div></div><div class="nav-line"><div class="wrap navigation"><nav aria-label="Explore topics">{nav}</nav><form class="search" action="/search/" role="search"><input type="search" name="q" aria-label="Search guides" placeholder="Find something useful"><button aria-label="Search" type="submit">⌕</button></form></div></div></header>{content}<div class="wrap">{newsletter()}</div><footer><div class="wrap footer-grid"><div><a class="brand" href="/">Wild <i>&amp;</i> Resourceful</a><p>A little know-how.<br>A lot more possibility.</p></div><div><h2>Explore</h2><a href="/category/outdoors/">Outdoors</a><a href="/category/trades/">Trades &amp; business</a><a href="/category/ai/">AI &amp; everyday tech</a></div><div><h2>Make yourself at home</h2><a href="/about/">Our story</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/disclosure/">Affiliate disclosure</a><a href="/#resources">Resources</a><a href="/#latest">Latest guides</a></div><div><h2>Elsewhere</h2><p class="affiliate-note">I may earn a commission when you buy through my affiliate links. As an Amazon Associate I earn from qualifying purchases.</p>{''.join(f'<a href="{u}" target="_blank" rel="noopener">{n} ↗</a>' for _,n,u,_ in LINKS)}</div></div><div class="wrap footer-bottom"><span>© {datetime.date.today().year} Wild &amp; Resourceful</span><span>Live smarter. Spend less. Explore more.</span></div></footer><script src="/assets/site.js" defer></script><script src="/assets/mailerlite.js" defer></script></body></html>"""
+
+def sidebar(posts, current=None):
+    others=[p for p in posts if p is not current][:3]
+    return '<section class="side-note"><span class="eyebrow">A resourceful read</span><h2>One small step can change your everyday.</h2><p>Pick up a useful skill, rethink a recurring expense, or try something new.</p><a class="text-link" href="/#resources">Explore resources ↗</a></section><section class="side-stories"><h2>Keep exploring</h2>'+''.join(f'<a href="/{p["slug"]}/"><span class="eyebrow">{p["cat"]}</span><h3>{e(p["title"])}</h3></a>' for p in others)+'</section>'
+
+def home_main(posts):
+    topics=''.join(f'<a class="category-tile" href="/category/{cslug(c)}/"><img src="{PHOTO(c)}" alt="" loading="lazy"><div><h3>{c}</h3><span>{"Explore guides" if any(p["cat"]==c for p in posts) else "In the works"} ↗</span></div></a>' for c in ["Outdoors","Tech","Trades","Shopping","Deals","Travel"])
+    return f"""<main id="main"><section class="hero"><img class="hero-image" src="/assets/photos/hero.jpg" alt="A quiet lake beneath forested mountains in soft morning light" fetchpriority="high"><div class="hero-shade"></div><div class="wrap hero-content"><span class="eyebrow">For a life that's a little more your own</span><h1>Live smarter.<br>Spend less.<br><em>Explore more.</em></h1><p>Practical know-how for curious women.<br>From everyday savings to your next adventure.</p><a class="button light" href="#latest">Find your next good idea <span>↗</span></a></div><span class="hero-caption">LESS OVERWHELM. MORE POSSIBILITY.</span></section><div class="belief-strip"><span>Stay curious.</span><span>Learn something useful.</span><span>Make room for adventure.</span></div><section class="wrap section topics"><div class="section-heading"><div><span class="eyebrow">Follow your curiosity</span><h2>A little bit of everything.<br><em>Something just for you.</em></h2></div><p>Useful ideas for the many things you do.<br>Choose where you want to begin.</p></div><div class="category-grid">{topics}</div><a class="text-link ai-link" href="/category/ai/">Looking for AI? Explore practical AI guides →</a></section><section class="latest-section" id="latest"><div class="wrap section"><div class="section-heading"><div><span class="eyebrow">Fresh from the journal</span><h2>Your next “I can do that.”</h2></div><span class="quiet">Real questions. Practical next steps.</span></div><div class="stories-grid">{''.join(card(p) for p in posts[:3])}</div><details class="more-guides"><summary>More from the journal <span>＋</span></summary><div class="stories-grid">{''.join(card(p) for p in posts[3:])}</div></details></div></section><section class="wrap section resource-section resource-simple" id="resources"><div class="resource-copy"><span class="eyebrow">Small tool. Useful starting point.</span><h2>A little less spending.<br><em>A little more breathing room.</em></h2><p>Those little monthly charges add up. Take a closer look at what you're paying for with the Subscription Audit Checklist.</p><p>A simple place to start when you want your money to go further.</p><a class="button" href="{DEAL[1]}" target="_blank" rel="noopener">Explore the checklist ↗</a><small>Available on Gumroad · View download details there</small></div></section><section class="about-section" id="our-story"><div class="wrap about-grid"><div class="about-photo"><img src="/assets/photos/outdoors.jpg" alt="Forest and granite mountains in warm sunlight" loading="lazy"><span>A little more wild.</span></div><div><span class="eyebrow">Welcome to Wild &amp; Resourceful</span><h2>You don't have to have<br><em>it all figured out.</em></h2><p>I'm SimplyBre, a Minnesota mom of two, figuring it out one useful thing at a time.</p><p>After almost ten years at home with my kids, I'm learning UX design, writing romantasy, and building simple digital tools for real life — checklists, planners, and guides that actually help regular moms get through the week.</p><p>That's Wild &amp; Resourceful: a mom figuring it out, and sharing what works.</p><a class="text-link" href="/about/">A little more about me →</a></div></div></section></main>"""
+
+def feed_main(posts, cat=None):
+    selected=[p for p in posts if not cat or p["cat"]==cat]
+    title=cat or "The journal"
+    photo=PHOTO(cat or "outdoors")
+    body='<div class="stories-grid category-stories">'+''.join(card(p) for p in selected)+'</div>' if selected else '<div class="empty"><span class="eyebrow">A new trail is taking shape</span><h2>Good things are in the works.</h2><p>There are no guides in this category yet. In the meantime, find a useful starting point in the journal.</p><a class="button" href="/#latest">Explore the latest guides ↗</a></div>'
+    return f'<div class="category-hero"><img src="{photo}" alt=""><div><a class="crumb" href="/">Home / The journal</a><h1>{title}</h1><p>{DESCS.get(cat,"Practical know-how for a more resourceful life.")}</p></div></div>{body}'
 
 if __name__ == "__main__":
     main()

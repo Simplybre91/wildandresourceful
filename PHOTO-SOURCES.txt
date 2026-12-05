@@ -1,0 +1,10 @@
+Design reference photography from Unsplash. These are stock scenes, not personal photographs or evidence of product testing.
+
+hero: https://images.unsplash.com/photo-1470770841072-f978cf4d019e
+outdoors: https://images.unsplash.com/photo-1472396961693-142e6e269027
+tech: https://images.unsplash.com/photo-1496181133206-80ce9b88a853
+trades: https://images.unsplash.com/photo-1504148455328-c376907d081c
+shopping: https://images.unsplash.com/photo-1542838132-92c53300491e
+ai: https://images.unsplash.com/photo-1516321318423-f06f85e504b3
+deals: https://images.unsplash.com/photo-1455390582262-044cdead277a
+travel: https://images.unsplash.com/photo-1507525428034-b723cf961d3e
