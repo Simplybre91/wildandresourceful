@@ -237,7 +237,7 @@ def post_main(p):
     return OLD_POST_MAIN(p).replace('<article>', '<article class="reading">').replace('<div class="meta">', '<div class="meta">By <a href="/about/">SimplyBre</a> · ')
 
 def card(p):
-    return f'<a class="story" href="/{p["slug"]}/"><div class="story-photo"><img src="{PHOTO(p["cat"])}" alt="" loading="lazy"><span>{p["cat"]}</span></div><div class="story-copy"><small>{fdate(p["date"])} · {p["read"]} min read</small><h3>{e(p["title"])}</h3><p>{e(p["dek"])}</p><b>Read the guide <span aria-hidden="true">↗</span></b></div></a>'
+    return f'<a class="story" href="/{p["slug"]}/"><div class="story-photo"><img src="{e(p.get("cover") or PHOTO(p["cat"]))}" alt="" loading="lazy"><span>{p["cat"]}</span></div><div class="story-copy"><small>{fdate(p["date"])} · {p["read"]} min read</small><h3>{e(p["title"])}</h3><p>{e(p["dek"])}</p><b>Read the guide <span aria-hidden="true">↗</span></b></div></a>'
 
 def newsletter():
     return '<section class="newsletter" id="subscribe"><div><span class="eyebrow">A little resourcefulness in your inbox</span><h2>Good ideas. More possibilities.</h2><p>New guides, useful finds, and practical ways to make everyday life work a little better.</p></div><div class="newsletter-form"><div class="ml-embedded" data-form="0EYfuG"></div><p class="signup-note">Free to join. Unsubscribe whenever you like. <a href="/privacy/">Privacy details</a>.</p><noscript><p>Turn on JavaScript to load the signup form, or <a href="/contact/">contact SimplyBre</a> for help.</p></noscript></div></section>'

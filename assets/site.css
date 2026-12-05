@@ -12,3 +12,7 @@ footer .affiliate-note{font-size:12px;line-height:1.6;max-width:250px;color:var(
 .newsletter-form{min-width:0}.newsletter-form .ml-embedded{min-height:180px}.newsletter-form .ml-form-embedContainer{max-width:100%}.newsletter-form .signup-note{margin-top:14px}
 
 .resource-section.resource-simple{display:block}.resource-simple .resource-copy{padding:44px 48px;background:#e9ece2;border-left:4px solid var(--forest)}.resource-simple .resource-copy p{max-width:650px}@media(max-width:760px){.resource-simple .resource-copy{padding:28px 24px}}
+
+/* Individual article product recommendations. */
+.reading .product-card{border:1px solid #d8ddcf;padding:24px;margin:24px 0;background:#f8f8f1}.reading .product-card h3{margin:12px 0 16px}.product-label{font:700 10px/1.5 var(--sans);letter-spacing:1.3px;text-transform:uppercase;color:var(--forest)}.reading .product-card p{font-size:16px;line-height:1.8}.product-link{display:inline-flex;align-items:center;min-height:44px;background:var(--forest);color:white;padding:12px 18px;font:600 13px/1.5 var(--sans);text-decoration:none}.product-link:hover{background:var(--deep)}.reading .note{padding:22px;background:var(--cream);border-left:3px solid var(--forest)}.reading small{font:13px/1.7 var(--sans)}
+@media(max-width:760px){.reading .product-card{padding:20px}.product-link{font-size:12px;max-width:100%}}
