@@ -9,3 +9,6 @@ ai: https://images.unsplash.com/photo-1516321318423-f06f85e504b3
 deals: https://images.unsplash.com/photo-1455390582262-044cdead277a
 travel: https://images.unsplash.com/photo-1507525428034-b723cf961d3e
 family-campground-packing-list: https://images.unsplash.com/photo-1504280390367-361c6d9f38f4
+
+christmas-tech-gift-ideas cover: https://images.unsplash.com/photo-1549465220-1a8b9238cd48
+Tech gift product photos: see assets/products/christmas-tech-gifts/sources.json for the selected Amazon listing photo URLs.

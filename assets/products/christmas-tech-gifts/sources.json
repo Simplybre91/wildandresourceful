@@ -1,0 +1,52 @@
+[
+  {
+    "name": "airpods",
+    "url": "https://m.media-amazon.com/images/I/61solmQSSlL._AC_SL1500_.jpg",
+    "alt": "Apple AirPods Pro 3 earbuds and charging case"
+  },
+  {
+    "name": "airtag",
+    "url": "https://m.media-amazon.com/images/I/611DjYhflAL._AC_SL1500_.jpg",
+    "alt": "Apple AirTag second-generation four-pack"
+  },
+  {
+    "name": "switch",
+    "url": "https://m.media-amazon.com/images/I/81NM3JB89pL._SL1500_.jpg",
+    "alt": "Nintendo Switch 2 and Mario Kart World bundle"
+  },
+  {
+    "name": "kindle",
+    "url": "https://m.media-amazon.com/images/I/71xhmd1WB5L._AC_SL1500_.jpg",
+    "alt": "Kindle Paperwhite in Graphite"
+  },
+  {
+    "name": "jbl",
+    "url": "https://m.media-amazon.com/images/I/71kzInVwzgL._AC_SL1500_.jpg",
+    "alt": "JBL Go 4 speaker in Black"
+  },
+  {
+    "name": "beats",
+    "url": "https://m.media-amazon.com/images/I/61u-OaDSfQL._AC_SL1500_.jpg",
+    "alt": "Beats Studio Pro headphones in Black"
+  },
+  {
+    "name": "echo",
+    "url": "https://m.media-amazon.com/images/I/71qkYHCOQpL._AC_SL1500_.jpg",
+    "alt": "Echo Dot Max speaker in Graphite"
+  },
+  {
+    "name": "dualsense",
+    "url": "https://images-na.ssl-images-amazon.com/images/I/61GNEp3auhL._AC_UL348_SR348,348_.jpg",
+    "alt": "PlayStation DualSense controller in Midnight Black"
+  },
+  {
+    "name": "ipad",
+    "url": "https://m.media-amazon.com/images/I/61F0JkimwfL._AC_SL1500_.jpg",
+    "alt": "Apple iPad A16 in Pink"
+  },
+  {
+    "name": "anker",
+    "url": "https://m.media-amazon.com/images/I/61Sx3b93TrL._AC_SL1500_.jpg",
+    "alt": "Anker Nano 45W Smart Display wall charger"
+  }
+]
