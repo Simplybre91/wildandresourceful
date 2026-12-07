@@ -1,0 +1,107 @@
+{
+  "jbl": {
+    "key": "jbl",
+    "name": "JBL Go 4 speaker",
+    "affiliate": "https://www.amazon.com/dp/B0CTNWBT1Z?tag=breannaranu0c-20",
+    "imageUrl": null,
+    "localSource": "outputs/christmas-tech-gifts-assets/jbl.jpg"
+  },
+  "controller": {
+    "key": "controller",
+    "name": "PlayStation DualSense controller, Midnight Black",
+    "affiliate": "https://www.amazon.com/dp/B0FY6Y9WZT?tag=breannaranu0c-20",
+    "imageUrl": null,
+    "localSource": "outputs/christmas-tech-gifts-assets/dualsense.jpg"
+  },
+  "lenovo": {
+    "key": "lenovo",
+    "name": "Lenovo Tab One tablet",
+    "affiliate": "https://www.amazon.com/dp/B0F1NHSFMF?tag=breannaranu0c-20",
+    "imageUrl": "https://m.media-amazon.com/images/I/41UyRjyYj3L._AC_.jpg",
+    "localSource": null
+  },
+  "robot": {
+    "key": "robot",
+    "name": "Glikid 5-in-1 robot building kit",
+    "affiliate": "https://www.amazon.com/dp/B0FKB61T2Y?tag=breannaranu0c-20",
+    "imageUrl": "https://m.media-amazon.com/images/I/51XCBFIyxgL._AC_.jpg",
+    "localSource": null
+  },
+  "elegoo": {
+    "key": "elegoo",
+    "name": "ELEGOO UNO R3 Super Starter Kit",
+    "affiliate": "https://www.amazon.com/dp/B01D8KOZF4?tag=breannaranu0c-20",
+    "imageUrl": "https://m.media-amazon.com/images/I/51QHqR9ybyL._AC_.jpg",
+    "localSource": null
+  },
+  "kindle": {
+    "key": "kindle",
+    "name": "Kindle Paperwhite, 16GB",
+    "affiliate": "https://www.amazon.com/dp/B0GHTD6Q5C?tag=breannaranu0c-20",
+    "imageUrl": null,
+    "localSource": "outputs/christmas-tech-gifts-assets/kindle.jpg"
+  },
+  "charger": {
+    "key": "charger",
+    "name": "Anker Nano 45W Smart Display charger",
+    "affiliate": "https://www.amazon.com/dp/B0G1MRLXMV?tag=breannaranu0c-20",
+    "imageUrl": null,
+    "localSource": "outputs/christmas-tech-gifts-assets/anker.jpg"
+  },
+  "flip7": {
+    "key": "flip7",
+    "name": "Flip 7 card game",
+    "affiliate": "https://www.amazon.com/dp/B0DWGVM7RY?tag=breannaranu0c-20",
+    "imageUrl": null,
+    "localSource": "outputs/christmas-toy-gifts-assets/9.jpg"
+  },
+  "fishing": {
+    "key": "fishing",
+    "name": "PLUSINNO fishing backpack with rod-and-reel combos",
+    "affiliate": "https://link.amazon/B0b1TGZXq",
+    "imageUrl": "https://m.media-amazon.com/images/I/91VpH651aFL._AC_SL1500_.jpg",
+    "localSource": null
+  },
+  "dewalt": {
+    "key": "dewalt",
+    "name": "DEWALT 2-in-1 neckband headphones",
+    "affiliate": "https://www.amazon.com/dp/B0DHJ8CB2C?tag=breannaranu0c-20",
+    "imageUrl": "https://m.media-amazon.com/images/I/51hPBLWKUHL._AC_.jpg",
+    "localSource": null
+  },
+  "printer": {
+    "key": "printer",
+    "name": "FLASHFORGE AD5X 3D printer",
+    "affiliate": "https://www.amazon.com/dp/B0DN68QV3B?tag=breannaranu0c-20",
+    "imageUrl": "https://m.media-amazon.com/images/I/41-I7mYKWlL._AC_.jpg",
+    "localSource": null
+  },
+  "book": {
+    "key": "book",
+    "name": "The Romantasy Writer's Thesaurus",
+    "affiliate": "https://www.amazon.com/dp/B0HS8QHJJZ?tag=breannaranu0c-20",
+    "imageUrl": "https://m.media-amazon.com/images/I/411f4voIOZL._AC_.jpg",
+    "localSource": null
+  },
+  "top": {
+    "key": "top",
+    "name": "Sampeel ruched-waist top",
+    "affiliate": "https://www.amazon.com/dp/B0GTLG77CY?tag=breannaranu0c-20",
+    "imageUrl": "https://m.media-amazon.com/images/I/41C2WoYlktL._AC_.jpg",
+    "localSource": null
+  },
+  "airtag": {
+    "key": "airtag",
+    "name": "Apple AirTag, second-generation four-pack",
+    "affiliate": "https://www.amazon.com/dp/B0GJTXVN9Z?tag=breannaranu0c-20",
+    "imageUrl": null,
+    "localSource": "outputs/christmas-tech-gifts-assets/airtag.jpg"
+  },
+  "flames": {
+    "key": "flames",
+    "name": "HGD color-changing campfire packets",
+    "affiliate": "https://link.amazon/B0gZcYww3",
+    "imageUrl": "https://m.media-amazon.com/images/I/81WrYolttUL._AC_SL1500_.jpg",
+    "localSource": null
+  }
+}
